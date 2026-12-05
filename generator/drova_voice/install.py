@@ -10,6 +10,7 @@ from pathlib import Path
 
 from drova_voice.ids import VARIANT_SEP
 from drova_voice.jsonl import replace_with_retry
+from drova_voice.numbers import json_float
 
 INDEX_VERSION = 1
 _DRIVE = re.compile(r"^[A-Za-z]:")
@@ -208,7 +209,7 @@ def install_audio(
                 part = dst.with_name(f"{dst.stem}.part.ogg")
                 shutil.copy2(src, part)
                 replace_with_retry(part, dst)
-        entries[row["id"]] = {"file": stored, "duration": round(float(row["duration"]), 3)}
+        entries[row["id"]] = {"file": stored, "duration": round(json_float(row["duration"]), 3)}
     result.entries = len(entries)
     # Dry-Run zählt nur: nichts kopieren, index.json nicht anlegen und nichts löschen.
     if dry_run:

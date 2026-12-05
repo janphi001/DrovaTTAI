@@ -8,6 +8,7 @@ from pathlib import Path
 from drova_voice.emotions import EmotionTag, from_stage_directions
 from drova_voice.jsonl import write_jsonl
 from drova_voice.lines import Line
+from drova_voice.numbers import whole_number
 from drova_voice.profiles import Profile
 from drova_voice.speech_text import StageDirection
 
@@ -23,7 +24,9 @@ def merge_emotions(
     for line in lines:
         if line.skip or line.id in result or not line.stage:
             continue
-        tag = from_stage_directions([StageDirection(s["text"], int(s["pos"])) for s in line.stage])
+        tag = from_stage_directions(
+            [StageDirection(s["text"], whole_number(s["pos"])) for s in line.stage]
+        )
         if tag.source == "stage":
             result[line.id] = tag
     return result

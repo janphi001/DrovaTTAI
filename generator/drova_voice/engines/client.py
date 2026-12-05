@@ -103,8 +103,6 @@ class EngineClient:
         env: Mapping[str, str] | None = None,
     ):
         env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1", **(env or {}))
-        # Binär und ungepuffert. errors="replace" auf dem Text-Stream darf eine
-        # unvollständige UTF-8-Sequenz nicht als U+FFFD in eine JSON-Zeile setzen.
         self._proc = subprocess.Popen(
             list(cmd),
             stdin=subprocess.PIPE,
@@ -197,7 +195,6 @@ def worker_command(workers_dir: Path, engine: str) -> list[str]:
 
 
 def _write_all(pipe, data: bytes) -> None:
-    """Schreibt alles. Die Pipe ist ungepuffert (bufsize=0), write() darf dort kürzer ausfallen."""
     view = memoryview(data)
     while view:
         written = pipe.write(view)
