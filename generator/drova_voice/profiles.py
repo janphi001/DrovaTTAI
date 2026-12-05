@@ -9,6 +9,7 @@ from pathlib import Path
 from drova_voice.fish_voices import AGES, TYPES
 from drova_voice.jsonl import write_jsonl
 from drova_voice.lines import Line
+from drova_voice.numbers import json_float
 from drova_voice.selection import is_named_dialog, speaker_stats
 
 SOURCES = ("llm", "manual")
@@ -50,7 +51,7 @@ class Profile:
         if type_ is not None and type_ not in TYPES:
             raise ValueError(f"{speaker}: type muss leer oder eines von {', '.join(TYPES)} sein")
         try:
-            confidence = float(d.get("confidence", 0.5))
+            confidence = json_float(d.get("confidence", 0.5))
         except (TypeError, ValueError):
             raise ValueError(f"{speaker}: confidence ist keine Zahl") from None
         if not 0.0 <= confidence <= 1.0:

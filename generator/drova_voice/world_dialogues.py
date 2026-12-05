@@ -31,6 +31,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from drova_voice.numbers import whole_number
+
 TEMPLATE_TREE = "DT_WorldDialogue_Template"
 OUTPUT_NAME = "manifest-world.jsonl"
 PLAYER_ACTOR = "Player"
@@ -335,7 +337,7 @@ def _read_names(job: tuple[str, list[list[Any]]]) -> dict[str, str]:
     keys: set[tuple[str, int]] = set()
     for cab, pid in wanted:
         try:
-            keys.add((str(cab).lower(), int(pid)))
+            keys.add((str(cab).lower(), whole_number(pid)))
         except (TypeError, ValueError):
             continue
     try:
@@ -390,10 +392,12 @@ def scan(bundle_dir: Path, workers: int = 8) -> tuple[list[WorldModule], dict[Re
         resolved: dict[str, str] = {}
         for part in pool.imap_unordered(_read_names, list(wanted.items())):
             resolved.update(part)
-    names = {(k.rsplit("|", 1)[0], int(k.rsplit("|", 1)[1])): v for k, v in resolved.items()}
+    names = {
+        (k.rsplit("|", 1)[0], whole_number(k.rsplit("|", 1)[1])): v for k, v in resolved.items()
+    }
 
     def as_ref(value: Any) -> Ref | None:
-        return (str(value[0]).lower(), int(value[1])) if value else None
+        return (str(value[0]).lower(), whole_number(value[1])) if value else None
 
     modules = [
         WorldModule(
