@@ -150,3 +150,16 @@ def test_extract_skips_unreadable_runtime_lines(pipeline_repo, capsys):
 
 def test_a_missing_runtime_file_adds_no_lines(tmp_path):
     assert read_runtime_lines(tmp_path / "manifest-runtime.jsonl") == ([], 0)
+
+
+def test_runtime_line_keeps_a_line_separator_inside_the_row(tmp_path):
+    row = {
+        "id": "t|p|k",
+        "tree": "t",
+        "locaPath": "p",
+        "locaKey": "k",
+        "text": "eins\u2028zwei",
+    }
+    path = tmp_path / "manifest-runtime.jsonl"
+    path.write_bytes((json.dumps(row, ensure_ascii=False) + "\n").encode("utf-8"))
+    assert read_runtime_lines(path) == ([row], 0)
