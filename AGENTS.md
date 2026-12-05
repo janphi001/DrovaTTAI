@@ -11,3 +11,4 @@ CI (`.github/workflows/checks.yml`) runs the commands in this table. The checks 
 | Do not store a Fish API key, leak it through errors or redirects, or call Fish outside the worker | `python3 tools/checks/fish_key.py` |
 | Split JSON and JSONL on a newline only. `str.splitlines()` also splits on U+2028, U+2029 and U+0085 | `python3 tools/checks/jsonl_lines.py` |
 | Do not call `int()` or `float()` on a JSON field. `bool` is an `int`, so `True` becomes 1 | `python3 tools/checks/json_numbers.py` |
+| Read worker stdout as bytes and write each request in a loop. Do not decode the pipe with `errors="replace"` | `python3 tools/checks/worker_stdout.py` |
