@@ -119,25 +119,14 @@ def read_runtime_lines(path: Path) -> tuple[list[dict], int]:
 
     Gibt die lesbaren Zeilen und die Zahl der unlesbaren zurück; leere Zeilen zählen nicht.
     """
-    if not path.is_file():
-        return [], 0
-    rows: list[dict] = []
-    bad = 0
-    for raw in path.read_text(encoding="utf-8-sig").splitlines():
-        if not raw.strip():
-            continue
-        try:
-            row = json.loads(raw)
-        except json.JSONDecodeError:
+    rows, bad = read_jsonl_counted(path)
+    kept: list[dict] = []
+    for row in rows:
+        if any(not isinstance(row.get(key), str) for key in _RUNTIME_REQUIRED):
             bad += 1
             continue
-        if not isinstance(row, dict) or any(
-            not isinstance(row.get(k), str) for k in _RUNTIME_REQUIRED
-        ):
-            bad += 1
-            continue
-        rows.append(row)
-    return rows, bad
+        kept.append(row)
+    return kept, bad
 
 
 def lines_path(cfg: Config) -> Path:
