@@ -38,8 +38,6 @@ def write_jsonl(path: Path, rows: Iterable[dict]) -> None:
 
 def read_jsonl(path: Path) -> list[dict]:
     # utf-8-sig toleriert ein BOM am Dateianfang.
-    # Nur "\n" als Trennzeichen: str.splitlines() würde auch U+2028/U+2029/U+0085 splitten,
-    # die json.dumps(ensure_ascii=False) roh schreibt.
     return [
         json.loads(line)
         for line in Path(path).read_text(encoding="utf-8-sig").split("\n")
