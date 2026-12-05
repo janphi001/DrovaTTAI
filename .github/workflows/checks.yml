@@ -151,6 +151,8 @@ jobs:
         run: python3 tools/checks/player_choice_silent.py
       - name: Fish key
         run: python3 tools/checks/fish_key.py
+      - name: Audio bytes
+        run: python3 tools/checks/audio_bytes.py
 
       # Dieselbe uv-Version, mit der generator/uv.lock erzeugt wurde.
       - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
