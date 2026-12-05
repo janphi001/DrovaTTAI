@@ -4,6 +4,7 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 
+from drova_voice.numbers import json_float, whole_number
 from drova_voice.speech_text import StageDirection
 
 EMOTIONS = (
@@ -63,8 +64,8 @@ class EmotionTag:
     def from_dict(cls, d: dict) -> EmotionTag:
         return cls(
             emotion=d.get("emotion", "neutral"),
-            intensity=float(d.get("intensity", 0.0)),
-            events=[Event(e["tag"], int(e["pos"])) for e in d.get("events", [])],
+            intensity=json_float(d.get("intensity", 0.0)),
+            events=[Event(e["tag"], whole_number(e["pos"])) for e in d.get("events", [])],
             emphasis=list(d.get("emphasis", [])),
             notes=list(d.get("notes", [])),
             source=d.get("source", "default"),

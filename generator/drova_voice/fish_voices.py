@@ -6,6 +6,8 @@ from pathlib import Path
 
 import yaml
 
+from drova_voice.numbers import json_float
+
 _ID_RE = re.compile(r"[0-9a-f]{32}")
 
 AGES = ("kind", "jung", "mittel", "alt")
@@ -114,7 +116,7 @@ def _voices(raw: dict, path: Path) -> dict[str, FishVoice]:
 
 def _positive(v: dict, name: str, key: str, path: Path) -> float:
     try:
-        value = float(v[name])
+        value = json_float(v[name])
     except (KeyError, TypeError, ValueError):
         raise ValueError(f"{path}: Variante '{key}': {name} fehlt oder ist keine Zahl") from None
     if value <= 0:

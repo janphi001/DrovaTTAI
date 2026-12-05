@@ -153,6 +153,8 @@ jobs:
         run: python3 tools/checks/fish_key.py
       - name: JSONL line breaks
         run: python3 tools/checks/jsonl_lines.py
+      - name: JSON numbers
+        run: python3 tools/checks/json_numbers.py
 
       # Dieselbe uv-Version, mit der generator/uv.lock erzeugt wurde.
       - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0

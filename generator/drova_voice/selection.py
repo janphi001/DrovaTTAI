@@ -6,6 +6,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from drova_voice.lines import Line
+from drova_voice.numbers import whole_number
 
 DEFAULT_BATCH_CHARS = 100_000
 SAMPLE_TARGET_CHARS = 80  # Beispielzeile: mittellang, damit Stimme und Betonung hörbar sind
@@ -113,7 +114,11 @@ def read_batches(path: Path) -> list[Batch]:
     data = json.loads(Path(path).read_text(encoding="utf-8-sig"))
     return [
         Batch(
-            int(b["n"]), tuple(b["speakers"]), int(b["lines"]), int(b["chars"]), bool(b["player"])
+            whole_number(b["n"]),
+            tuple(b["speakers"]),
+            whole_number(b["lines"]),
+            whole_number(b["chars"]),
+            bool(b["player"]),
         )
         for b in data["batches"]
     ]

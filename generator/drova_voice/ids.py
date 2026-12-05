@@ -28,7 +28,6 @@ def statement_id(tree: str, loca_path: str, loca_key: str) -> str:
 
 
 def choice_id(tree: str, loca_path: str, loca_key: str, choice_index: int) -> str:
-    # bool ist eine Unterklasse von int, wird hier aber als Fehler behandelt (True würde sonst als 1 landen).
     if isinstance(choice_index, bool) or not isinstance(choice_index, int):
         raise ValueError(f"choice_index muss eine ganze Zahl sein: {choice_index!r}")
     if choice_index < 0:
